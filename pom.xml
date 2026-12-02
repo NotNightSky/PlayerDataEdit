@@ -6,7 +6,7 @@
 
     <groupId>com.Nightsky</groupId>
     <artifactId>playerdataedit</artifactId>
-    <version>0.1-TEST</version>
+    <version>0.1</version>
     <packaging>jar</packaging>
 
     <name>playerdataedit</name>
