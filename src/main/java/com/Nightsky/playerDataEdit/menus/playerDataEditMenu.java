@@ -20,6 +20,7 @@ import java.util.UUID;
 
 public class playerDataEditMenu implements Listener {
 
+    private static final String PERMISSION = "playerdataedit.menu";
     private static final String MENU_TITLE = ChatColor.DARK_GRAY + "Player Data Edit";
     private static final int MENU_SIZE = 54;
     private static final int PLAYER_SLOTS_PER_PAGE = MENU_SIZE - 9;
@@ -31,7 +32,11 @@ public class playerDataEditMenu implements Listener {
     }
 
     static void open(Player player, int page) {
-        List<Player> onlinePlayers = new ArrayList<Player>(Bukkit.getOnlinePlayers());
+        if (!ensurePermission(player)) {
+            return;
+        }
+
+        List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers());
 
         int lastPage = Math.max(0, (onlinePlayers.size() - 1) / PLAYER_SLOTS_PER_PAGE);
         page = Math.max(0, Math.min(page, lastPage));
@@ -86,6 +91,9 @@ public class playerDataEditMenu implements Listener {
             return;
         }
         Player player = (Player) event.getWhoClicked();
+        if (!ensurePermission(player)) {
+            return;
+        }
 
         if (event.getRawSlot() < PLAYER_SLOTS_PER_PAGE) {
             UUID targetId = holder.targetAt(event.getRawSlot());
@@ -107,6 +115,15 @@ public class playerDataEditMenu implements Listener {
         if (MenuHolder.from(event.getInventory()) != null) {
             event.setCancelled(true);
         }
+    }
+
+    private static boolean ensurePermission(Player player) {
+        if (player.hasPermission(PERMISSION)) {
+            return true;
+        }
+        player.closeInventory();
+        player.sendMessage(ChatColor.RED + "You do not have permission to open this menu.");
+        return false;
     }
 
     private static class MenuHolder implements InventoryHolder {

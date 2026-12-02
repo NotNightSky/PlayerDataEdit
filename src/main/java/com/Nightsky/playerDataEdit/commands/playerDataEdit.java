@@ -28,6 +28,11 @@ public class playerDataEdit implements CommandExecutor {
             return true;
         }
 
+        if (!player.hasPermission("playerdataedit.player")) {
+            player.sendMessage("You do not have permission to open a player's action menu.");
+            return true;
+        }
+
         String name = args[0];
         OfflinePlayer target = Bukkit.getPlayerExact(name);
         if (target == null) {

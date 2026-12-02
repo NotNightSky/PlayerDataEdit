@@ -26,5 +26,14 @@ permissions:
         description: Allows the player to use the /recheckdirectory command.
         default: op
     playerdataedit.menu:
-        description: Allows the player to access the main menu.
+        description: Allows the player to access the main player list menu.
+        default: op
+    playerdataedit.player:
+        description: Allows the player to access a player's action menu.
+        default: op
+    playerdataedit.nbt:
+        description: Allows the player to access the NBT edit menu.
+        default: op
+    playerdataedit.nbt.type:
+        description: Allows the player to access the NBT type selection menu.
         default: op

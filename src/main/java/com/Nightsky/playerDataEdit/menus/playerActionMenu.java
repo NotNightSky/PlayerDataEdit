@@ -19,6 +19,7 @@ import java.util.UUID;
 
 public class playerActionMenu implements Listener {
 
+    private static final String PERMISSION = "playerdataedit.player";
     private static final int MENU_SIZE = 18;
     private static final int HEAD_SLOT = 4;
     private static final int EDIT_NBT_SLOT = 11;
@@ -26,7 +27,11 @@ public class playerActionMenu implements Listener {
     private static final int BACK_SLOT = 15;
 
     public static void open(Player viewer, UUID targetId, String targetName, int returnPage) {
-        MenuHolder holder = new MenuHolder(returnPage);
+        if (!ensurePermission(viewer)) {
+            return;
+        }
+
+        MenuHolder holder = new MenuHolder(targetId, targetName, returnPage);
         Inventory menu = Bukkit.createInventory(holder, MENU_SIZE, ChatColor.DARK_GRAY + "Edit: " + targetName);
         holder.setMenu(menu);
 
@@ -74,9 +79,12 @@ public class playerActionMenu implements Listener {
             return;
         }
         Player viewer = (Player) event.getWhoClicked();
+        if (!ensurePermission(viewer)) {
+            return;
+        }
 
         if (event.getRawSlot() == EDIT_NBT_SLOT) {
-            viewer.sendMessage(ChatColor.YELLOW + "The NBT editor is not implemented yet.");
+            nbtEditMenu.open(viewer, holder.targetId, holder.targetName, holder.returnPage);
         } else if (event.getRawSlot() == BACK_SLOT) {
             playerDataEditMenu.open(viewer, holder.returnPage);
         }
@@ -89,12 +97,25 @@ public class playerActionMenu implements Listener {
         }
     }
 
+    private static boolean ensurePermission(Player viewer) {
+        if (viewer.hasPermission(PERMISSION)) {
+            return true;
+        }
+        viewer.closeInventory();
+        viewer.sendMessage(ChatColor.RED + "You do not have permission to open this menu.");
+        return false;
+    }
+
     private static class MenuHolder implements InventoryHolder {
 
+        private final UUID targetId;
+        private final String targetName;
         private final int returnPage;
         private Inventory menu;
 
-        private MenuHolder(int returnPage) {
+        private MenuHolder(UUID targetId, String targetName, int returnPage) {
+            this.targetId = targetId;
+            this.targetName = targetName;
             this.returnPage = returnPage;
         }
 

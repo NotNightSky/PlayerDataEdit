@@ -2,6 +2,7 @@ package com.Nightsky.playerDataEdit;
 
 import com.Nightsky.playerDataEdit.commands.playerDataEdit;
 import com.Nightsky.playerDataEdit.commands.recheckDirectory;
+import com.Nightsky.playerDataEdit.menus.nbtEditMenu;
 import com.Nightsky.playerDataEdit.menus.playerActionMenu;
 import com.Nightsky.playerDataEdit.menus.playerDataEditMenu;
 import com.Nightsky.playerDataEdit.utils.FindNBTDirectory;
@@ -18,6 +19,7 @@ public final class PlayerDataEdit extends JavaPlugin {
         saveDefaultConfig();
         getServer().getPluginManager().registerEvents(new playerDataEditMenu(), this);
         getServer().getPluginManager().registerEvents(new playerActionMenu(), this);
+        getServer().getPluginManager().registerEvents(new nbtEditMenu(), this);
         Objects.requireNonNull(getCommand("recheckdirectory")).setExecutor(new recheckDirectory(this));
         Objects.requireNonNull(getCommand("playerdataedit")).setExecutor(new playerDataEdit());
 
